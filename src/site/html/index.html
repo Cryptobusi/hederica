@@ -262,6 +262,7 @@
     <a href="/four-readings">Four Readings</a>
     <a href="/law-of-the-sublime">Law of the Sublime</a>
     <a href="/public-criteria">Public Criteria</a>
+    <a href="/three-party-settlement">3-Party Settlement</a>
     <a href="/operating-system-of-enclosure">Enclosure</a>
     <a href="/opportunity">Opportunity</a>
     <a href="#enrollment">Enrollment pilot</a>
@@ -343,6 +344,25 @@
     <p><strong>Short form (for headers, glossaries, cards):</strong></p>
     <blockquote>The Third Seat is your seat, held by you alone, with equal standing beside the state and the firm. You may decline any exchange at no cost, no unpublished rule can bind you, and any hold on your exchange must give a reason and can be challenged, decided within 7 days or it lapses. Holds the law requires are cited, recorded, and kept no broader or longer than the law demands.</blockquote>
     <p class="muted">The same draft is in the <a href="/bylaws#third-seat">bylaws</a> and the <a href="/membership#third-seat">membership agreement</a>. Neither is adopted. This page admits no members and offers no token.</p>
+  </section>
+  <section id="three-party-settlement">
+    <p class="kicker">Cooperative Charter &amp; Clearing Architecture</p>
+    <h2>Three-Party Settlement &amp; Bounded Mutual-Credit Clearing</h2>
+    <p><em>Charter Rule — Attested Closure Before Issuance</em></p>
+    <p class="muted">No unilateral claim or unverified bilateral entry constitutes settled credit within a Hederica cooperative clearing pool. Every settled entry must satisfy three sequential invariants:</p>
+    <ol>
+      <li><strong>Role Separation (No Self-Attestation):</strong> The claimant (<i>p</i><sub>1</sub>) and the witness/co-signer (<i>p</i><sub>2</sub>) must be distinct participants (<i>p</i><sub>1</sub> ≠ <i>p</i><sub>2</sub>).</li>
+      <li><strong>Cryptographic Co-Signature:</strong> Witness attestation (<i>τ</i><sub>qr</sub>) binds directly to the canonical hash (<i>h</i><sub><i>d</i></sub>) of the recorded deed before any mutual credit is issued.</li>
+      <li><strong>Bounded Issuance &amp; Consensus Ordering:</strong>
+        <ul>
+          <li><strong>Fixed Unit Credit:</strong> 0.02 Creo per peer-attested deed.</li>
+          <li><strong>Hard Daily Ceiling:</strong> Maximum 25.00 Creo issued per participant per day, preventing runaway credit expansion.</li>
+          <li><strong>Zero Interest (0%):</strong> Balances never compound or extract rent over time.</li>
+          <li><strong>Tamper-Evident Ordering:</strong> Settled deed digests are anchored to the Hedera Consensus Service (HCS) so sequence and timestamp remain auditable without centralizing custody.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="muted">Mirrored in the <a href="/charter#three-party-settlement">charter record</a> · <a href="/three-party-settlement">Read the standalone note and plain-English explanation</a>.</p>
   </section>
   <section class="topsecret">
     <span class="badge">ARCHIVE · NOT AN OFFER</span>
