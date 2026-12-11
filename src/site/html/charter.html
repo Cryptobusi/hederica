@@ -76,6 +76,25 @@
     <blockquote>The Third Seat is your seat, held by you alone, with equal standing beside the state and the firm. You may decline any exchange at no cost, no unpublished rule can bind you, and any hold on your exchange must give a reason and can be challenged, decided within 7 days or it lapses. Holds the law requires are cited, recorded, and kept no broader or longer than the law demands.</blockquote>
   </section>
 
+  <section id="three-party-settlement">
+    <h2>Three-Party Settlement &amp; Bounded Mutual-Credit Clearing</h2>
+    <p><em>Charter Rule — Attested Closure Before Issuance</em></p>
+    <p>No unilateral claim or unverified bilateral entry constitutes settled credit within a Hederica cooperative clearing pool. Every settled entry must satisfy three sequential invariants:</p>
+    <ol>
+      <li><strong>Role Separation (No Self-Attestation):</strong> The claimant (<i>p</i><sub>1</sub>) and the witness/co-signer (<i>p</i><sub>2</sub>) must be distinct participants (<i>p</i><sub>1</sub> ≠ <i>p</i><sub>2</sub>).</li>
+      <li><strong>Cryptographic Co-Signature:</strong> Witness attestation (<i>τ</i><sub>qr</sub>) binds directly to the canonical hash (<i>h</i><sub><i>d</i></sub>) of the recorded deed before any mutual credit is issued.</li>
+      <li><strong>Bounded Issuance &amp; Consensus Ordering:</strong>
+        <ul>
+          <li><strong>Fixed Unit Credit:</strong> 0.02 Creo per peer-attested deed.</li>
+          <li><strong>Hard Daily Ceiling:</strong> Maximum 25.00 Creo issued per participant per day, preventing runaway credit expansion.</li>
+          <li><strong>Zero Interest (0%):</strong> Balances never compound or extract rent over time.</li>
+          <li><strong>Tamper-Evident Ordering:</strong> Settled deed digests are anchored to the Hedera Consensus Service (HCS) so sequence and timestamp remain auditable without centralizing custody.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="muted"><a href="/three-party-settlement">Read the standalone clearing note and plain-English explanation</a>.</p>
+  </section>
+
   <section id="interim-governance">
     <h2>Interim governance (lgme)</h2>
     <p>lgme is open source. Until the member-governance threshold is met (a majority of members, as the charter will define), the original developer is the sole decider on changes, in service of the Egonomic mission. This is a temporary rule and ends when that threshold is reached.</p>
