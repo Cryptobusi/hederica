@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Axiom of Recursive Provenance &amp; Two-Turn Parity &middot; Hederica</title>
+  <meta name="description" content="Protocol specification: the Axiom of Recursive Provenance and Two-Turn Parity, four formal invariants of the Sovereign Provenance Protocol (SPP), and a governance-ready bylaw summary clause." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" />
+  <style>
+    :root { --bg:#0c100c; --fg:#f4f1e8; --muted:#c5d0c2; --gold:#c6a15b; --line:#2c352b; }
+    body { background:var(--bg); color:var(--fg); font-family:Figtree,sans-serif; line-height:1.6; max-width:46rem; margin:0 auto; padding:1.5rem 1.25rem 4rem; }
+    h1, h2 { font-family:Newsreader,serif; font-weight:500; }
+    h1 { font-size:clamp(1.9rem,6vw,2.8rem); line-height:1.05; margin:0.2rem 0 0.6rem; }
+    h2 { font-size:1.6rem; line-height:1.15; margin:2rem 0 0.6rem; }
+    .kicker { letter-spacing:0.16em; text-transform:uppercase; font-size:0.72rem; color:var(--gold); margin:0; }
+    a { color:var(--gold); }
+    .muted { color:var(--muted); }
+    ul { padding-left:1.4rem; }
+    li { margin:0.6rem 0; }
+    blockquote { border-left:3px solid var(--gold); margin:1rem 0 1.5rem; padding:0.2rem 0 0.2rem 1rem; font-family:Newsreader,serif; font-size:1.15rem; }
+    blockquote p { margin:0.3rem 0; }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.92em; color:var(--gold); }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Hederica</a> &middot; <a href="/spp">SPP</a> &middot; <a href="/technical">Technical</a> &middot; <a href="/bylaws">Bylaws</a> &middot; <a href="/twelve-steps-and-traditions">12 Steps &amp; Traditions</a></nav>
+  <p class="kicker">Hederica &middot; Protocol Specification &middot; Sovereign Provenance Protocol</p>
+  <h1>Axiom of Recursive Provenance &amp; Two-Turn Parity</h1>
+  <p class="muted">Formalizing Sovereign Provenance Protocol (SPP) invariants and cooperative bylaws without legacy static-equilibrium math.</p>
+
+  <h2>1. Rejection of Static Snapshot Operators</h2>
+  <p>Traditional clearing specifications assume instantaneous global state consistency (<code>U: H -&gt; H</code>), which fails to encode path-dependency and invites unilateral ledger manipulation. The Sovereign Provenance Protocol (SPP) replaces static balance assertions with a deterministic, append-only recursive transition from <code>S_n</code> to <code>S_{n+1}</code>, where <code>S_n</code> is the verified ledger state at tick <code>n</code>, <code>e_n</code> is a signed pillar event (Floor -&gt; Mint -&gt; Issue -&gt; Tape -&gt; Charge -&gt; Agent -&gt; Thin -&gt; Desert -&gt; Retire), and <code>w_n</code> in <code>{0, 1, 2}</code> is the winding/parity register tracking bilateral closure.</p>
+
+  <h2>2. The Four Formal Invariants</h2>
+  <ul>
+    <li><strong>Invariant I -- No Closure Without Provenance (Path-Dependency):</strong> A state <code>S_{n+1}</code> is invalid if it mutates a balance or Floor allocation without referencing the ordered sequence of prior signed steps on the Public Tape. Zero-balance equivalence without identical winding history is forbidden.</li>
+    <li><strong>Invariant II -- Two-Turn Parity Gate (w = 2 Finality):</strong> A single-signature event advances the parity register to <code>w = 1</code> (open/pending tension). Final settlement and attestation reward minting (0.02 Creo, capped at 25/day per attestor) execute strictly upon advancing to <code>w = 2</code> via a distinct peer/Thirdseat signature.</li>
+    <li><strong>Invariant III -- Local Simultaneity over Universal Clock:</strong> Clearing finality between participants A and B is determined locally at the moment of bilateral co-signature and anchored deterministically by sequence number -- rejecting dependence on a single global valuation clock.</li>
+    <li><strong>Invariant IV -- Growing-Block Openness (Anti-Capture / Floor Seniority):</strong> Past entries with <code>w = 2</code> are public and append-only on the Tape. Future state capacity may never be pre-encumbered by compounding interest obligations. Every heartbeat cycle drains deterministically with Floor Reserve seniority before downstream claims.</li>
+  </ul>
+
+  <h2>3. Bylaw Summary Clause (Governance-Ready)</h2>
+  <blockquote><p>"No member balance, obligation, or release shall be recognized as final on the strength of a standalone snapshot. Every settled record shall reflect a complete two-turn cycle -- action initiated and reality witnessed -- preserving both the dignity of past labor on the Tape and an un-mortgaged Floor for the turn to come."</p></blockquote>
+
+  <p><a href="/">Back to Hederica</a> &middot; <a href="/spp">SPP</a> &middot; <a href="/bylaws">Bylaws</a> &middot; <a href="https://www.egonomicanonymous.live">egonomicanonymous.live</a></p>
+</body>
+</html>
