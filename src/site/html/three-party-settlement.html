@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three-Party Settlement &amp; Bounded Mutual-Credit Clearing · Hederica</title>
+  <meta name="description" content="Hederica cooperative charter rule and clearing architecture: attested closure before issuance, role separation, cryptographic co-signature, bounded zero-interest Creo, and HCS ordering." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" />
+  <style>
+    :root { --bg:#0c100c; --fg:#f4f1e8; --muted:#c5d0c2; --gold:#c6a15b; --line:#2c352b; --panel:#141a13; }
+    body { margin: 0 auto; max-width: 46rem; padding: 1.25rem 1.25rem 4rem; background: var(--bg); color: var(--fg); font-family: Figtree, sans-serif; line-height: 1.58; }
+    h1, h2, h3 { font-family: Newsreader, serif; font-weight: 500; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.02; margin: 0.25rem 0 0.7rem; }
+    h2 { font-size: 1.55rem; line-height: 1.15; margin: 2rem 0 0.6rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    h3 { font-size: 1.2rem; line-height: 1.2; margin: 1.35rem 0 0.4rem; color: var(--fg); }
+    a { color: var(--fg); }
+    a:hover { color: var(--gold); }
+    .kicker { margin: 0; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    .lede { font-size: 1.05rem; color: var(--muted); }
+    .muted { color: var(--muted); }
+    nav { margin: 1rem 0 1.5rem; font-size: 0.9rem; }
+    nav a { margin-right: 1rem; color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--gold); }
+    ol, ul { padding-left: 1.25rem; }
+    li { margin: 0.45rem 0; }
+    ol li::marker, ul li::marker { color: var(--gold); }
+    .card { margin: 1.25rem 0; padding: 1rem 1.15rem; border: 1px solid var(--line); background: var(--panel); }
+    blockquote { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1rem; border-left: 2px solid var(--gold); }
+    blockquote p { margin: 0.35rem 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/charter">Charter</a>
+    <a href="/the-third-seat">Third Seat</a>
+    <a href="/public-criteria">Public Criteria</a>
+    <a href="/technical">Technical</a>
+  </nav>
+  <p class="kicker">Cooperative Charter &amp; Clearing Architecture Update</p>
+  <h1>Three-Party Settlement &amp; Bounded Mutual-Credit Clearing</h1>
+  <p class="lede"><strong>Charter Rule — Attested Closure Before Issuance.</strong> No unilateral claim or unverified bilateral entry constitutes settled credit within a Hederica cooperative clearing pool.</p>
+
+  <section id="charter-rule">
+    <h2>Charter Rule — Attested Closure Before Issuance</h2>
+    <p>No unilateral claim or unverified bilateral entry constitutes settled credit within a Hederica cooperative clearing pool. Every settled entry must satisfy three sequential invariants:</p>
+    <ol>
+      <li><strong>Role Separation (No Self-Attestation):</strong> The claimant (<i>p</i><sub>1</sub>) and the witness/co-signer (<i>p</i><sub>2</sub>) must be distinct participants (<i>p</i><sub>1</sub> ≠ <i>p</i><sub>2</sub>).</li>
+      <li><strong>Cryptographic Co-Signature:</strong> Witness attestation (<i>τ</i><sub>qr</sub>) binds directly to the canonical hash (<i>h</i><sub><i>d</i></sub>) of the recorded deed before any mutual credit is issued.</li>
+      <li><strong>Bounded Issuance &amp; Consensus Ordering:</strong>
+        <ul>
+          <li><strong>Fixed Unit Credit:</strong> 0.02 Creo per peer-attested deed.</li>
+          <li><strong>Hard Daily Ceiling:</strong> Maximum 25.00 Creo issued per participant per day, preventing runaway credit expansion.</li>
+          <li><strong>Zero Interest (0%):</strong> Balances never compound or extract rent over time.</li>
+          <li><strong>Tamper-Evident Ordering:</strong> Settled deed digests are anchored to the Hedera Consensus Service (HCS) so sequence and timestamp remain auditable without centralizing custody.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="plain-english">
+    <h2>Plain-English Explanation: Shoveling Snow &amp; Closing the Loop</h2>
+    <p class="muted">Think of the whole idea like helping a neighbor shovel snow—and how you know for sure it actually happened instead of someone just claiming it on paper:</p>
+
+    <h3>Why one loop isn’t enough (360° vs. 720°)</h3>
+    <ul>
+      <li>On a flat piece of paper (2D), turning something all the way around (360°) puts it right back where it started.</li>
+      <li>In real 3D space, electrons have an extra hidden “twist” (called a spinor). One full turn (360°) actually flips their mathematical sign upside down; it takes two full turns (720°) to untwist everything back to the exact starting state. Because two identical electrons can’t occupy the exact same state without canceling out to zero, matter stays solid instead of collapsing.</li>
+    </ul>
+
+    <h3>Why two-person bookkeeping isn’t enough (2-Party vs. 3-Party Settlement)</h3>
+    <ul>
+      <li>In normal 2-party accounting, you write “I helped you” and your neighbor writes “You helped me.” The numbers match on paper, but two people could write down anything—or get stuck in an endless loop of private IOUs—with no outside reality check.</li>
+      <li>In 3-party settled accounting, a claim isn’t “settled” until three steps close the loop:
+        <ol>
+          <li>You log the deed (e.g., shoveling the driveway).</li>
+          <li>A real witness co-signs it via a quick QR scan on their phone (proving you didn’t just make it up).</li>
+          <li>The clearing rule and public timestamp lock it in—issuing a small, capped amount of zero-interest mutual credit (0.02 Creo per deed, capped at 25 Creo/day) and recording a tamper-proof fingerprint on Hedera Consensus Service (HCS).</li>
+        </ol>
+      </li>
+    </ul>
+
+    <div class="card">
+      <p class="kicker">The Big Takeaway</p>
+      <p>Just like 3D nature needs a second full turn to close a loop cleanly, human commerce needs a third witness-and-clearing step so everyday neighborly work counts as real, settled value without speculative tokens, debt traps, or made-up numbers.</p>
+    </div>
+  </section>
+
+  <p>Read beside the <a href="/charter#three-party-settlement">Hederica Charter</a> and <a href="/public-criteria">Public Criteria</a>.</p>
+  <p class="muted">Draft cooperative clearing rule. Not legal advice. Not an offer. Not a mint. Floor stays senior.</p>
+  <p class="muted">
+    Companion updates on
+    <a href="https://www.egonomicanonymous.live/double-cover-of-closure">egonomicanonymous.live</a>
+    ·
+    <a href="https://hederica.com/three-party-settlement">hederica.com</a>
+    ·
+    <a href="https://lgme.app/w/three-party-settlement">lgme.app</a>
+  </p>
+</body>
+</html>
